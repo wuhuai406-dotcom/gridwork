@@ -1,0 +1,21 @@
+{
+  "name": "gridwork",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tailwindcss -i demo/line-booking/src.css -o demo/line-booking/style.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://wuhuai406-dotcom@github.com/wuhuai406-dotcom/gridwork.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/wuhuai406-dotcom/gridwork/issues"
+  },
+  "homepage": "https://github.com/wuhuai406-dotcom/gridwork#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

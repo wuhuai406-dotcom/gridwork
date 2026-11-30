@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@source "./index.html";
+
+@theme {
+  --color-navy: #0F1B2D;
+  --color-navy-2: #1A2A42;
+  --color-teal: #2DD4BF;
+  --color-teal-d: #0E7C74;
+  --color-line: #DDE3EA;
+  --color-paper: #F4F6F9;
+  --color-chat: #8CABD9;      /* 聊天室背景（灰藍） */
+  --color-bubble: #06C755;    /* 自己送出的訊息泡泡 */
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans TC", sans-serif;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+}
+
+@layer components {
+  .chip { @apply rounded-xl border border-line bg-white px-3 py-2 text-left text-[15px] leading-tight text-navy transition-colors; }
+  .chip:hover:not(:disabled) { @apply border-teal-d; }
+  .chip[aria-pressed="true"] { @apply border-navy bg-navy text-white; }
+  .chip:disabled { @apply cursor-not-allowed border-dashed bg-paper text-slate-400 line-through; }
+  .field { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[16px] text-navy placeholder:text-slate-400; }
+  .field:focus { @apply border-teal-d outline-none ring-2 ring-teal/40; }
+  .lbl { @apply mb-1.5 block text-[15px] font-bold text-navy; }
+}
+
+/* 新訊息進場：唯一的動態 */
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.msg-in { animation: pop .35s cubic-bezier(.2,.8,.2,1) both; }
+.msg-in.delay { animation-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .msg-in { animation: none; } }

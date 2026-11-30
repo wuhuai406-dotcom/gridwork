@@ -122,6 +122,7 @@ section{padding:88px 0}
 .log{background:#0A1322;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.75;display:flex;flex-direction:column}
 .log time{font-family:'Space Grotesk',sans-serif;color:#8A9AB0;margin-right:8px}.log em{font-style:normal;color:#5EEAD4;margin-right:8px}.log .wl em{color:#FCD34D}
 .work .note{margin:0;font-size:14px;color:var(--muted)}
+.work .demo-link{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;text-decoration:none}.work .demo-link:hover{background:var(--teal);color:var(--navy)}
 .minor .card h3{font-size:20px}
 .minor .card .chips{margin-top:12px}
 
@@ -286,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="sec-head">
 <div class="en">Works</div>
 <h2 data-i="works.h2">作品</h2>
-<p data-i="works.p">以下是實際長期使用中的系統；程式碼與資料不公開，可提供操作錄影。</p>
+<p data-i="works.p">前兩項是實際長期使用中的系統，程式碼與資料不公開，可提供操作錄影；LINE 預約通知是可以直接操作的示範。</p>
 </div>
 <div class="works">
 
@@ -331,6 +332,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <dl><dt data-i="dt.need">需求</dt><dd data-i="w2.need">手機 App 上大量重複的操作，要能長時間無人看管執行，而且出錯能自己恢復</dd><dt data-i="dt.how">做法</dt><dd data-i="w2.how">擷取模擬器畫面，用找圖、取色與文字辨識（OCR）判斷目前狀態再決定操作；每次點擊後重新截圖確認有沒有成功；多台同時執行，用圖形介面控制</dd><dt data-i="dt.result">結果</dt><dd data-i="w2.result">改用視窗擷取後截圖速度比 ADB 快約 25 倍；可攜版可自動更新，異常時一鍵上傳日誌與截圖</dd></dl>
 <div class="chips"><span>Python</span><span>OCR</span><span data-i="chip.match">影像比對</span><span>ADB</span><span>Win32 API</span></div>
 <p class="note" data-i="w2.note">介面為示意圖；程式碼不公開，可提供操作錄影。</p>
+</div>
+</article>
+
+<article class="work wide">
+<div class="shot phones">
+<picture><source srcset="assets/works/line_shop.webp" type="image/webp"><img src="assets/works/line_shop.jpg" data-i-alt="w3.alt1" alt="店家 LINE 群組收到新預約通知：日期、服務、飼主與毛孩資料（示範資料）" width="440" height="594" loading="lazy" decoding="async"></picture>
+<picture><source srcset="assets/works/line_cust.webp" type="image/webp"><img src="assets/works/line_cust.jpg" data-i-alt="w3.alt2" alt="客人 LINE 收到預約確認與前一天提醒（示範資料）" width="440" height="594" loading="lazy" decoding="async"></picture>
+</div>
+<div class="body">
+<h3 data-i="w3.h">LINE 預約通知</h3>
+<dl><dt data-i="dt.need">需求</dt><dd data-i="w3.need">小店用電話和私訊接預約，常漏看、重複約到同一個時段，客人也會忘記來</dd><dt data-i="dt.how">做法</dt><dd data-i="w3.how">網頁預約表單自動檢查時段，送出後店家 LINE 立刻收到通知，客人收到確認，前一天再自動提醒；每筆預約記到 Google 試算表</dd><dt data-i="dt.result">結果</dt><dd data-i="w3.result">示範頁可以直接操作：選服務、時段送出，就能看到店家和客人各自收到的訊息</dd></dl>
+<div class="chips"><span>LINE Messaging API</span><span>Google Apps Script</span><span>Tailwind CSS</span></div>
+<p class="note"><a class="demo-link" href="demo/line-booking/" data-i="w3.link">開啟示範（可直接操作）</a></p>
 </div>
 </article>
 
@@ -437,7 +451,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "svc2.h":"Maintenance & fixes","svc2.p":"Changes, new features and upgrades for existing PHP / Laravel sites, with a full backup before any edit.",
       "svc3.h":"LINE integration","svc3.p":"Booking notifications, auto-replies and LINE Login; migration from LINE Notify to the Messaging API.",
       "svc4.h":"Python automation","svc4.p":"Data collection and cleanup, report generation, scheduled jobs and image-recognition automation.",
-      "works.h2":"Work","works.p":"These systems are in real, long-term use. Code and data stay private; screen recordings are available on request.",
+      "works.h2":"Work","works.p":"The first two systems are in real, long-term use; code and data stay private, and screen recordings are available on request. The LINE booking project is a live demo you can try.",
       "w1.alt1":"Attendance app on a phone: staff list grouped by department, absences highlighted in color (demo data)","w1.alt2":"Attendance app on a phone: automatically generated attendance report (demo data)",
       "w1.h":"Attendance PWA","dt.need":"Need","dt.how":"Approach","dt.result":"Result",
       "w1.need":"Attendance for 160+ people had to be tallied several times a day by checking lists and counting by hand — slow and error-prone.",
@@ -454,7 +468,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "w2.h":"Image-recognition automation","w2.need":"Large amounts of repetitive work in a mobile app had to run unattended for hours and recover from errors on its own.",
       "w2.how":"Captures emulator screens and uses template matching, color sampling and OCR to read the current state before acting; re-captures after every tap to confirm it worked; runs several devices at once from a GUI.",
       "w2.result":"Switching to window capture made screenshots about 25× faster than ADB; the portable build updates itself and uploads logs and screenshots in one click when something goes wrong.",
-      "chip.match":"Image matching","w2.note":"The interface shown is a mock-up; code is private, recordings available.",
+      "w3.h":"LINE booking notifications","w3.need":"Small shops take bookings by phone and chat, so messages get missed, time slots get double-booked, and customers forget to show up.","w3.how":"A web booking form checks availability; on submit the shop gets a LINE alert, the customer gets a confirmation and an automatic reminder the day before. Every booking is logged to Google Sheets.","w3.result":"Try the live demo: pick a service and time, submit, and see the messages the shop and the customer each receive.","w3.link":"Open the demo (in Traditional Chinese)","w3.alt1":"Shop LINE group receiving a new booking alert with date, service and customer details (sample data)","w3.alt2":"Customer LINE showing a booking confirmation and a day-before reminder (sample data)","chip.match":"Image matching","w2.note":"The interface shown is a mock-up; code is private, recordings available.",
       "m1.h":"Large-scale web data cleanup","m1.p":"Collected 2,285 web pages, cleaned and merged them into a well-organized, searchable knowledge base with an errata list and index.","chip.crawl":"Web scraping",
       "m2.h":"Data collection & backtest reports","m2.p":"Collects public data, filters it and produces statistical reports; can run on a daily schedule.",
       "pr.h2":"Pricing","pr.p":"Every quote is written after we understand your needs. These are typical ranges (TWD). Anything outside the agreed scope is quoted separately — never added afterwards.",
@@ -487,7 +501,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "svc2.h":"サイト保守・不具合修正","svc2.p":"既存の PHP／Laravel サイトの修正、機能追加、バージョンアップ。作業前に必ず完全バックアップを取ります。",
       "svc3.h":"LINE連携","svc3.p":"予約通知、公式アカウントの自動応答、LINEログイン。LINE Notify 終了後の Messaging API への移行もお手伝いします。",
       "svc4.h":"Python自動化","svc4.p":"データ収集・整理、レポート作成、定期実行、画像認識による自動操作。",
-      "works.h2":"実績","works.p":"いずれも実際に長期運用中のシステムです。コードとデータは非公開ですが、操作動画をお見せできます。",
+      "works.h2":"実績","works.p":"上の2件は実際に長期運用中のシステムで、コードとデータは非公開ですが、操作動画をお見せできます。LINE予約通知は実際に操作できるデモです。",
       "w1.alt1":"出勤管理アプリのスマホ画面：部署別の名簿、休暇者を色で表示（デモデータ）","w1.alt2":"出勤管理アプリのスマホ画面：自動生成された出勤報告（デモデータ）",
       "w1.h":"出勤集計 PWA","dt.need":"課題","dt.how":"方法","dt.result":"成果",
       "w1.need":"160人以上の出欠を1日に何度も集計する必要があり、名簿との照合と手計算に頼っていたため、時間がかかりミスも起きやすい状態でした。",
@@ -504,7 +518,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "w2.h":"画像認識による自動化システム","w2.need":"スマホアプリ上の大量の繰り返し操作を、長時間無人で実行し、エラーが起きても自力で復旧できるようにする必要がありました。",
       "w2.how":"エミュレーターの画面を取得し、画像照合・色判定・文字認識（OCR）で現在の状態を判断してから操作します。タップのたびに再キャプチャして成功を確認し、複数台を同時にGUIで管理します。",
       "w2.result":"ウィンドウキャプチャへの切り替えでスクリーンショットが ADB の約25倍の速さに。ポータブル版は自動更新に対応し、異常時はログと画面をワンクリックで送信できます。",
-      "chip.match":"画像照合","w2.note":"画面はイメージです。コードは非公開、操作動画をお見せできます。",
+      "w3.h":"LINE予約通知","w3.need":"電話やメッセージで予約を受けているお店では、見落としや同じ時間帯の二重予約が起きやすく、お客様の来店忘れもあります。","w3.how":"Web予約フォームで空き時間を自動チェックし、送信するとお店のLINEにすぐ通知、お客様には確認メッセージと前日の自動リマインドが届きます。予約はすべてGoogleスプレッドシートに記録されます。","w3.result":"デモはそのまま操作できます。サービスと時間を選んで送信すると、お店とお客様それぞれに届くメッセージを確認できます。","w3.link":"デモを開く（繁体字中国語）","w3.alt1":"お店のLINEグループに届いた新規予約の通知：日時・サービス・お客様情報（サンプルデータ）","w3.alt2":"お客様のLINEに届いた予約確認と前日リマインド（サンプルデータ）","chip.match":"画像照合","w2.note":"画面はイメージです。コードは非公開、操作動画をお見せできます。",
       "m1.h":"大量のWebデータ整理","m1.p":"2,285ページ分のWebデータを自動取得し、整理・統合して検索しやすいナレッジベースにまとめ、正誤表と索引も作成しました。","chip.crawl":"スクレイピング",
       "m2.h":"データ取得とバックテストレポート","m2.p":"公開データを自動取得して絞り込み、統計レポートを作成。毎日の定期実行にも対応します。",
       "pr.h2":"料金の目安","pr.p":"ご要望を伺ってから書面でお見積りします。以下はよくあるご依頼の価格帯（台湾ドル）です。範囲外の作業は別途お見積りし、後から追加請求することはありません。",

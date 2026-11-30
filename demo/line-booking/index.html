@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE 預約通知示範｜格物 Gridwork</title>
+<meta name="description" content="示範作品：客人在網頁預約，店家 LINE 立刻收到通知，客人也收到確認與前一天提醒。">
+<meta property="og:title" content="LINE 預約通知示範｜格物 Gridwork">
+<meta property="og:description" content="客人在網頁預約，店家 LINE 立刻收到通知，客人也收到確認與前一天提醒。">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-paper font-sans text-[17px] leading-relaxed text-navy">
+
+<header class="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="mx-auto flex min-h-14 max-w-6xl items-center justify-between gap-3 px-5">
+    <a href="../../" class="flex items-center gap-2 font-black tracking-wide text-navy no-underline">
+      <img src="../../assets/logo.svg" alt="" width="28" height="28"> 格物 Gridwork
+    </a>
+    <a href="../../#works" class="rounded-full border border-line bg-white px-4 py-1.5 text-[15px] font-bold text-navy hover:border-teal-d">回作品集</a>
+  </div>
+</header>
+
+<main>
+<section class="mx-auto max-w-6xl px-5 pt-10 pb-6 md:pt-14">
+  <p class="mb-3 inline-block rounded-full bg-navy px-3 py-1 text-[14px] font-bold text-teal">示範作品｜可以直接操作，資料只存在你的瀏覽器</p>
+  <h1 class="text-[32px] font-black leading-tight md:text-[46px]">客人在網頁預約，<br>老闆的 LINE 馬上響</h1>
+  <p class="mt-4 max-w-2xl text-[18px] text-slate-700">以虛構的「日和寵物美容」為例。客人選好服務和時段送出，店家立刻收到 LINE 通知，客人也收到確認訊息，前一天再自動提醒一次。已被預約的時段會自動關閉，不會重複。</p>
+</section>
+
+<section class="mx-auto grid max-w-6xl gap-8 px-5 pb-14 lg:grid-cols-12">
+
+  <!-- 預約表單 -->
+  <form id="bookForm" class="rounded-3xl border border-line bg-white p-5 shadow-sm md:p-7 lg:col-span-7" novalidate>
+    <div class="mb-6 flex items-center gap-3 border-b border-line pb-4">
+      <div class="grid h-11 w-11 place-items-center rounded-full bg-amber-100 text-[22px]" aria-hidden="true">🐾</div>
+      <div>
+        <p class="text-[19px] font-black">日和寵物美容　線上預約</p>
+        <p class="text-[14px] text-slate-500">營業 10:00–18:00・週三公休（虛構店家）</p>
+      </div>
+    </div>
+
+    <fieldset class="mb-6">
+      <legend class="lbl">服務項目</legend>
+      <div id="services" class="grid gap-2 sm:grid-cols-3"></div>
+    </fieldset>
+
+    <fieldset class="mb-6">
+      <legend class="lbl">日期</legend>
+      <div id="dates" class="grid grid-cols-4 gap-2 sm:grid-cols-7"></div>
+    </fieldset>
+
+    <fieldset class="mb-6">
+      <legend class="lbl">時段 <span class="font-normal text-slate-500">（劃線＝已被預約）</span></legend>
+      <div id="slots" class="grid grid-cols-3 gap-2 sm:grid-cols-5"></div>
+      <p id="slotHint" class="mt-2 text-[15px] text-slate-500">先選服務和日期</p>
+    </fieldset>
+
+    <div class="mb-6 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="lbl" for="owner">飼主稱呼</label>
+        <input id="owner" class="field" autocomplete="off" placeholder="例：王小姐" maxlength="12" required>
+      </div>
+      <div>
+        <label class="lbl" for="phone">手機</label>
+        <input id="phone" class="field" inputmode="numeric" autocomplete="off" placeholder="09 開頭 10 碼" maxlength="10" required>
+      </div>
+      <div>
+        <label class="lbl" for="pet">毛孩名字</label>
+        <input id="pet" class="field" autocomplete="off" placeholder="例：豆豆" maxlength="10" required>
+      </div>
+      <div>
+        <label class="lbl" for="breed">品種／體型</label>
+        <input id="breed" class="field" autocomplete="off" placeholder="例：柴犬・10 公斤" maxlength="16">
+      </div>
+      <div class="sm:col-span-2">
+        <label class="lbl" for="note">備註 <span class="font-normal text-slate-500">（選填）</span></label>
+        <input id="note" class="field" autocomplete="off" placeholder="例：怕吹風機，會咬指甲剪" maxlength="30">
+      </div>
+    </div>
+
+    <p id="formErr" class="mb-3 hidden rounded-xl bg-red-50 px-4 py-2.5 text-[15px] font-bold text-red-700" role="alert"></p>
+    <button id="submitBtn" type="submit" class="w-full rounded-2xl bg-navy py-3.5 text-[18px] font-black text-white hover:bg-navy-2">送出預約</button>
+    <p class="mt-3 text-center text-[14px] text-slate-500">示範頁不會真的傳送 LINE，也不會把資料送到任何伺服器</p>
+  </form>
+
+  <!-- 手機畫面 -->
+  <div class="lg:col-span-5">
+    <div class="lg:sticky lg:top-20">
+      <div class="mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1 ring-1 ring-line" role="tablist" aria-label="切換要看誰的 LINE">
+        <button id="tabShop" role="tab" aria-selected="true" aria-controls="chatShop" class="rounded-xl px-3 py-2 text-[15px] font-bold">店家收到的</button>
+        <button id="tabCust" role="tab" aria-selected="false" aria-controls="chatCust" class="rounded-xl px-3 py-2 text-[15px] font-bold">客人收到的</button>
+      </div>
+
+      <div id="phoneFrame" class="mx-auto max-w-[380px] rounded-[2.4rem] bg-navy p-2.5 shadow-xl">
+        <div class="overflow-hidden rounded-[1.9rem] bg-chat">
+          <div class="flex items-center gap-2 bg-navy-2 px-4 py-3 text-white">
+            <span aria-hidden="true" class="text-[18px]">‹</span>
+            <p id="chatTitle" class="flex-1 truncate text-[16px] font-bold">日和 店務群組（3）</p>
+          </div>
+          <div id="chatShop" role="tabpanel" aria-live="polite" aria-label="店家的 LINE 聊天室" class="flex h-[360px] flex-col gap-3 overflow-y-auto p-3.5 md:h-[440px]"></div>
+          <div id="chatCust" role="tabpanel" aria-live="polite" aria-label="客人的 LINE 聊天室" class="hidden h-[360px] flex-col gap-3 overflow-y-auto p-3.5 md:h-[440px]"></div>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-4 flex max-w-[380px] flex-col gap-2">
+        <button id="remindBtn" type="button" disabled class="rounded-2xl border border-navy bg-white py-2.5 text-[16px] font-bold text-navy disabled:cursor-not-allowed disabled:border-line disabled:text-slate-400">模擬：前一天自動提醒客人</button>
+        <button id="resetBtn" type="button" class="py-1 text-[14px] text-slate-500 underline underline-offset-4 hover:text-navy">清除示範資料</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 試算表紀錄 -->
+<section class="border-y border-line bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <h2 class="text-[26px] font-black md:text-[32px]">每筆預約自動記到試算表</h2>
+    <p class="mt-2 max-w-2xl text-slate-700">店家用熟悉的 Google 試算表看預約，不用學新後台。手機號碼在通知裡只顯示部分，完整資料只留在店家自己的表格。</p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-line">
+      <table class="w-full min-w-[640px] text-left text-[15px]">
+        <thead class="bg-paper text-[14px] text-slate-600">
+          <tr><th class="px-4 py-2.5 font-bold">預約日期</th><th class="px-4 py-2.5 font-bold">時段</th><th class="px-4 py-2.5 font-bold">服務</th><th class="px-4 py-2.5 font-bold">飼主</th><th class="px-4 py-2.5 font-bold">毛孩</th><th class="px-4 py-2.5 font-bold">狀態</th></tr>
+        </thead>
+        <tbody id="sheet" class="divide-y divide-line"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 實際怎麼運作 -->
+<section class="mx-auto max-w-6xl px-5 py-12">
+  <h2 class="text-[26px] font-black md:text-[32px]">正式上線時怎麼運作</h2>
+  <ol class="mt-6 grid gap-3 md:grid-cols-4">
+    <li class="rounded-2xl border border-line bg-white p-5">
+      <p class="font-num text-[14px] font-bold text-teal-d">1</p>
+      <p class="mt-1 text-[18px] font-black">客人填預約</p>
+      <p class="mt-1 text-[15px] text-slate-600">放在店家網站、LINE 官方帳號選單或 Google 商家頁的連結</p>
+    </li>
+    <li class="rounded-2xl border border-line bg-white p-5">
+      <p class="font-num text-[14px] font-bold text-teal-d">2</p>
+      <p class="mt-1 text-[18px] font-black">檢查時段、寫進試算表</p>
+      <p class="mt-1 text-[15px] text-slate-600">Google Apps Script 確認時段沒被訂走，再記一筆</p>
+    </li>
+    <li class="rounded-2xl border border-line bg-white p-5">
+      <p class="font-num text-[14px] font-bold text-teal-d">3</p>
+      <p class="mt-1 text-[18px] font-black">LINE 通知店家和客人</p>
+      <p class="mt-1 text-[15px] text-slate-600">透過店家自己的 LINE 官方帳號（Messaging API）發送</p>
+    </li>
+    <li class="rounded-2xl border border-line bg-white p-5">
+      <p class="font-num text-[14px] font-bold text-teal-d">4</p>
+      <p class="mt-1 text-[18px] font-black">前一天自動提醒</p>
+      <p class="mt-1 text-[15px] text-slate-600">每天固定時間檢查隔天的預約，逐一發送提醒</p>
+    </li>
+  </ol>
+
+  <div class="mt-8 grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl bg-navy p-6 text-white">
+      <p class="text-[19px] font-black text-teal">還在用 LINE Notify 嗎？</p>
+      <p class="mt-2 text-[16px] text-slate-200">LINE Notify 已在 2025 年 3 月 31 日停止服務，舊系統的通知會收不到。可以改接 LINE 官方帳號（Messaging API），原本的網站和表單不用重做。</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-white p-6">
+      <p class="text-[19px] font-black">費用怎麼算</p>
+      <ul class="mt-2 space-y-1 text-[16px] text-slate-700">
+        <li>・程式開發依需求個別報價，先寫清楚做什麼再開工</li>
+        <li>・LINE 官方帳號、Google 試算表都在店家名下，帳號自己管</li>
+        <li>・LINE 訊息量超過免費額度才需要升級方案（由店家自付）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-line bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
+    <div>
+      <p class="text-[22px] font-black">想讓你的店也這樣接預約？</p>
+      <p class="mt-1 text-slate-700">美容、美甲、按摩、攝影、維修都適用。電話或 LINE 聊需求，不用見面。</p>
+    </div>
+    <a href="../../#contact" class="shrink-0 rounded-2xl bg-teal px-6 py-3 text-[17px] font-black text-navy hover:bg-teal-d hover:text-white">詢問報價</a>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line py-6 text-center text-[14px] text-slate-500">
+  © 格物 Gridwork｜「日和寵物美容」為示範用虛構店家
+</footer>
+
+<script>
+(() => {
+  const SERVICES = [
+    { id: 'bath', name: '洗澡', mins: 60, price: 600 },
+    { id: 'groom', name: '美容剪毛', mins: 120, price: 1200 },
+    { id: 'nail', name: '指甲耳朵清潔', mins: 30, price: 300 },
+  ];
+  const HOURS = [10, 11, 12, 13, 14, 15, 16, 17];
+  const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  const KEY = 'gw-demo-line-booking';
+  const $ = (id) => document.getElementById(id);
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const md = (s) => { const d = new Date(s + 'T00:00'); return `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`; };
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const now = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+  let store = { bookings: [], shopMsgs: [], custMsgs: [] };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.bookings)) store = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+  const sel = { service: null, date: null, hour: null };
+
+  // 示範用：其他客人已預約的時段（依日期固定，不隨機跳動）
+  const fakeTaken = (date, h) => {
+    let x = 0; for (const c of date + h) x = (x * 31 + c.charCodeAt(0)) % 997;
+    return x % 4 === 0;
+  };
+  const svc = (id) => SERVICES.find((s) => s.id === id);
+  const blocks = (b) => Math.ceil(svc(b.service).mins / 60);
+  const taken = (date, h) => fakeTaken(date, h) ||
+    store.bookings.some((b) => b.date === date && h >= b.hour && h < b.hour + blocks(b));
+  const fits = (date, h, mins) => {
+    const need = Math.ceil(mins / 60);
+    for (let i = 0; i < need; i++) { const hh = h + i; if (!HOURS.includes(hh) || taken(date, hh)) return false; }
+    return true;
+  };
+
+  function chip(label, sub, pressed, disabled, onClick, aria) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.innerHTML = `<span class="block font-bold">${label}</span>${sub ? `<span class="block text-[13px] opacity-75">${sub}</span>` : ''}`;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    if (aria) b.setAttribute('aria-label', aria);
+    b.disabled = disabled; b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function renderServices() {
+    const box = $('services'); box.innerHTML = '';
+    SERVICES.forEach((s) => box.append(chip(s.name, `${s.mins} 分鐘・$${s.price.toLocaleString()}`, sel.service === s.id, false,
+      () => { sel.service = s.id; sel.hour = null; renderAll(); })));
+  }
+  function renderDates() {
+    const box = $('dates'); box.innerHTML = '';
+    const base = new Date(); base.setHours(0, 0, 0, 0);
+    for (let i = 1; i <= 7; i++) {
+      const d = new Date(base); d.setDate(base.getDate() + i);
+      const s = ymd(d); const closed = d.getDay() === 3;
+      box.append(chip(`${d.getMonth() + 1}/${d.getDate()}`, closed ? '公休' : `週${WEEK[d.getDay()]}`, sel.date === s, closed,
+        () => { sel.date = s; sel.hour = null; renderAll(); }, `${md(s)}${closed ? ' 公休' : ''}`));
+    }
+  }
+  function renderSlots() {
+    const box = $('slots'); box.innerHTML = '';
+    const hint = $('slotHint');
+    if (!sel.service || !sel.date) { hint.textContent = '先選服務和日期'; hint.hidden = false; return; }
+    const mins = svc(sel.service).mins;
+    let open = 0;
+    HOURS.forEach((h) => {
+      const ok = fits(sel.date, h, mins); if (ok) open++;
+      box.append(chip(`${pad(h)}:00`, '', sel.hour === h, !ok, () => { sel.hour = h; renderAll(); },
+        `${pad(h)}:00${ok ? '' : ' 已額滿'}`));
+    });
+    hint.hidden = false;
+    hint.textContent = open ? (mins > 60 ? `美容剪毛需要 ${mins / 60} 小時，只顯示連續有空的開始時間` : `還有 ${open} 個時段可選`) : '這天已額滿，請換一天';
+  }
+
+  function bubble(m) {
+    const wrap = document.createElement('div');
+    wrap.className = `msg-in ${m.delay ? 'delay' : ''} flex ${m.me ? 'justify-end' : 'items-start gap-2'}`;
+    const time = `<span class="self-end text-[11px] text-white/90">${m.t}</span>`;
+    if (m.me) {
+      wrap.innerHTML = `${time}<div class="ml-1.5 max-w-[78%] rounded-2xl rounded-tr-sm bg-bubble px-3 py-2 text-[15px] text-white">${m.html}</div>`;
+    } else {
+      wrap.innerHTML = `<div class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[15px]" aria-hidden="true">${m.avatar || '🐾'}</div>
+        <div class="max-w-[78%]"><p class="mb-0.5 text-[12px] text-white">${m.from}</p>
+        <div class="rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-[15px] leading-snug text-navy shadow-sm">${m.html}</div></div>${time}`;
+    }
+    return wrap;
+  }
+  // shopNew / custNew：從第幾則開始播進場動畫（預設都不播）
+  function renderChats(shopNew = Infinity, custNew = Infinity) {
+    for (const [id, list, from, empty] of [['chatShop', store.shopMsgs, shopNew, '送出預約後，店家群組會在這裡收到通知'], ['chatCust', store.custMsgs, custNew, '送出預約後，客人會在這裡收到確認訊息']]) {
+      const box = $(id); box.innerHTML = '';
+      if (!list.length) { box.innerHTML = `<p class="m-auto max-w-[15em] rounded-xl bg-navy/25 px-3 py-2 text-center text-[14px] text-white">${empty}</p>`; continue; }
+      list.forEach((m, i) => { const el = bubble(m); if (i < from) el.classList.remove('msg-in'); box.append(el); });
+      box.scrollTop = box.scrollHeight;
+    }
+    $('remindBtn').disabled = !store.bookings.some((b) => !b.reminded);
+  }
+  function renderSheet() {
+    const rows = [...store.bookings].sort((a, b) => (a.date + pad(a.hour)).localeCompare(b.date + pad(b.hour)));
+    const tb = $('sheet');
+    if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">還沒有預約，在上方試著送出一筆</td></tr>'; return; }
+    tb.innerHTML = rows.map((b) => `<tr class="${b.fresh ? 'bg-teal/10' : ''}">
+      <td class="px-4 py-2.5">${md(b.date)}</td><td class="px-4 py-2.5 font-num">${pad(b.hour)}:00</td>
+      <td class="px-4 py-2.5">${svc(b.service).name}</td><td class="px-4 py-2.5">${esc(b.owner)}</td>
+      <td class="px-4 py-2.5">${esc(b.pet)}</td><td class="px-4 py-2.5">${b.reminded ? '已提醒' : '已確認'}</td></tr>`).join('');
+  }
+  function renderAll() { renderServices(); renderDates(); renderSlots(); }
+
+  // 分頁
+  function showTab(which) {
+    const shop = which === 'shop';
+    $('tabShop').setAttribute('aria-selected', shop); $('tabCust').setAttribute('aria-selected', !shop);
+    for (const [b, on] of [[$('tabShop'), shop], [$('tabCust'), !shop]]) b.className = `rounded-xl px-3 py-2 text-[15px] font-bold ${on ? 'bg-navy text-white' : 'text-navy hover:bg-paper'}`;
+    $('chatShop').classList.toggle('hidden', !shop); $('chatShop').classList.toggle('flex', shop);
+    $('chatCust').classList.toggle('hidden', shop); $('chatCust').classList.toggle('flex', !shop);
+    $('chatTitle').textContent = shop ? '日和 店務群組（3）' : '日和寵物美容';
+  }
+  $('tabShop').addEventListener('click', () => showTab('shop'));
+  $('tabCust').addEventListener('click', () => showTab('cust'));
+
+  // 送出
+  $('bookForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => $(id).value.trim();
+    const err = [];
+    if (!sel.service) err.push('服務項目'); if (!sel.date) err.push('日期'); if (sel.hour === null) err.push('時段');
+    if (!v('owner')) err.push('飼主稱呼'); if (!v('pet')) err.push('毛孩名字');
+    const phoneOk = /^09\d{8}$/.test(v('phone'));
+    const box = $('formErr');
+    if (err.length || !phoneOk) {
+      box.textContent = err.length ? `還沒填：${err.join('、')}` : '手機請填 09 開頭的 10 碼數字';
+      box.classList.remove('hidden'); return;
+    }
+    if (!fits(sel.date, sel.hour, svc(sel.service).mins)) { box.textContent = '這個時段剛被訂走了，請換一個'; box.classList.remove('hidden'); renderSlots(); return; }
+    box.classList.add('hidden');
+
+    store.bookings.forEach((b) => (b.fresh = false));
+    const b = { service: sel.service, date: sel.date, hour: sel.hour, owner: v('owner'), pet: v('pet'), breed: v('breed'), note: v('note'), reminded: false, fresh: true };
+    store.bookings.push(b);
+    const s = svc(b.service); const t = now();
+    const masked = v('phone').replace(/^(\d{4})\d{3}(\d{3})$/, '$1-***-$2');
+    const shopFrom = store.shopMsgs.length, custFrom = store.custMsgs.length;
+    store.shopMsgs.push({ from: '日和預約小幫手', avatar: '🔔', t, html:
+      `<b>【新預約】${md(b.date)} ${pad(b.hour)}:00</b><br>${s.name}（${s.mins} 分鐘・$${s.price.toLocaleString()}）<br>飼主：${esc(b.owner)}　${masked}<br>毛孩：${esc(b.pet)}${b.breed ? `（${esc(b.breed)}）` : ''}${b.note ? `<br>備註：${esc(b.note)}` : ''}` });
+    store.shopMsgs.push({ me: true, delay: true, t, html: '收到👌 已排進行事曆' });
+    store.custMsgs.push({ from: '日和寵物美容', t, html:
+      `${esc(b.owner)}您好，已收到${esc(b.pet)}的預約 🐾<br><b>${md(b.date)} ${pad(b.hour)}:00</b><br>${s.name}・約 ${s.mins} 分鐘・$${s.price.toLocaleString()}<br>前一天會再提醒您。要改時間直接回覆這則訊息就可以。` });
+    save();
+    renderChats(shopFrom, custFrom);
+    renderSheet();
+    sel.hour = null; renderAll();
+    ['owner', 'phone', 'pet', 'breed', 'note'].forEach((id) => ($(id).value = ''));
+    showTab('shop');
+    if (window.matchMedia('(max-width: 1023px)').matches) $('tabShop').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('remindBtn').addEventListener('click', () => {
+    const b = store.bookings.find((x) => !x.reminded); if (!b) return;
+    b.reminded = true;
+    const s = svc(b.service); const from = store.custMsgs.length;
+    store.custMsgs.push({ from: '日和寵物美容', t: '前一天 19:00', html:
+      `⏰ 明天見！<br>${esc(b.pet)}的<b>${s.name}</b>預約在<br><b>${md(b.date)} ${pad(b.hour)}:00</b><br>如需改期請在今晚 21:00 前回覆，謝謝。` });
+    save(); showTab('cust');
+    renderChats(Infinity, from);
+    renderSheet();
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    store = { bookings: [], shopMsgs: [], custMsgs: [] }; save();
+    sel.service = sel.date = null; sel.hour = null;
+    renderAll(); renderChats(); renderSheet(); showTab('shop');
+  });
+
+  renderAll(); renderChats(); renderSheet(); showTab('shop');
+})();
+</script>
+</body>
+</html>
