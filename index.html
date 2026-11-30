@@ -292,12 +292,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <article class="work wide">
 <div class="shot phones">
-<picture><source srcset="assets/works/rollcall_main.webp" type="image/webp"><img src="assets/works/rollcall_main.jpg" data-i-alt="w1.alt1" alt="點名助手手機畫面：名冊依班別列出，請假人員以顏色標示（示範資料）" width="440" height="952" loading="lazy" decoding="async"></picture>
-<picture><source srcset="assets/works/rollcall_report.webp" type="image/webp"><img src="assets/works/rollcall_report.jpg" data-i-alt="w1.alt2" alt="點名助手手機畫面：自動產生的人數回報（示範資料）" width="440" height="952" loading="lazy" decoding="async"></picture>
+<picture><source srcset="assets/works/rollcall_main.webp" type="image/webp"><img src="assets/works/rollcall_main.jpg" data-i-alt="w1.alt1" alt="出勤助手手機畫面：名冊依部門列出，請假人員以顏色標示（示範資料）" width="440" height="952" loading="lazy" decoding="async"></picture>
+<picture><source srcset="assets/works/rollcall_report.webp" type="image/webp"><img src="assets/works/rollcall_report.jpg" data-i-alt="w1.alt2" alt="出勤助手手機畫面：自動產生的出勤人數回報（示範資料）" width="440" height="952" loading="lazy" decoding="async"></picture>
 </div>
 <div class="body">
-<h3 data-i="w1.h">點名統計 PWA</h3>
-<dl><dt data-i="dt.need">需求</dt><dd data-i="w1.need">每天多個時段要統計 160 多人的出缺勤，原本靠人工對照名單、手算人數，又慢又容易錯</dd><dt data-i="dt.how">做法</dt><dd data-i="w1.how">手機可安裝、離線可用的網頁 App；貼上各班回報的文字就自動解析姓名與假別，用顏色標在名冊上，一鍵產生標準格式回報</dd><dt data-i="dt.result">結果</dt><dd data-i="w1.result">每天實際使用、持續改版；每次修改都用自動化測試直接驗證解析結果再上線</dd></dl>
+<h3 data-i="w1.h">出勤統計 PWA</h3>
+<dl><dt data-i="dt.need">需求</dt><dd data-i="w1.need">每天多個時段要統計 160 多人的出缺勤，原本靠人工對照名單、手算人數，又慢又容易錯</dd><dt data-i="dt.how">做法</dt><dd data-i="w1.how">手機可安裝、離線可用的網頁 App；貼上各部門回報的文字就自動解析姓名與假別，用顏色標在名冊上，一鍵產生標準格式回報</dd><dt data-i="dt.result">結果</dt><dd data-i="w1.result">每天實際使用、持續改版；每次修改都用自動化測試直接驗證解析結果再上線</dd></dl>
 <div class="chips"><span>PWA</span><span>Service Worker</span><span data-i="chip.parse">文字解析</span><span data-i="chip.pwtest">Playwright 測試</span></div>
 <p class="note" data-i="w1.note">畫面為示範資料；實際名冊不公開。</p>
 </div>
@@ -438,12 +438,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "svc3.h":"LINE integration","svc3.p":"Booking notifications, auto-replies and LINE Login; migration from LINE Notify to the Messaging API.",
       "svc4.h":"Python automation","svc4.p":"Data collection and cleanup, report generation, scheduled jobs and image-recognition automation.",
       "works.h2":"Work","works.p":"These systems are in real, long-term use. Code and data stay private; screen recordings are available on request.",
-      "w1.alt1":"Roll-call app on a phone: roster grouped by class, absences highlighted in color (demo data)","w1.alt2":"Roll-call app on a phone: automatically generated headcount report (demo data)",
-      "w1.h":"Roll-call PWA","dt.need":"Need","dt.how":"Approach","dt.result":"Result",
+      "w1.alt1":"Attendance app on a phone: staff list grouped by department, absences highlighted in color (demo data)","w1.alt2":"Attendance app on a phone: automatically generated attendance report (demo data)",
+      "w1.h":"Attendance PWA","dt.need":"Need","dt.how":"Approach","dt.result":"Result",
       "w1.need":"Attendance for 160+ people had to be tallied several times a day by checking lists and counting by hand — slow and error-prone.",
-      "w1.how":"An installable web app that works offline. Paste each group's report and it parses names and leave types, marks them on the roster in color, and produces a standard report in one tap.",
+      "w1.how":"An installable web app that works offline. Paste each department's report and it parses names and leave types, marks them on the staff list in color, and produces a standard report in one tap.",
       "w1.result":"Used every day and still improving; every change is verified by automated tests against real parsing results before release.",
-      "chip.parse":"Text parsing","chip.pwtest":"Playwright tests","w1.note":"Screens show demo data; the real roster is private.",
+      "chip.parse":"Text parsing","chip.pwtest":"Playwright tests","w1.note":"Screens show demo data; the real staff list is private.",
       "w2.aria":"Automation console mock-up: status of several devices and a live log",
       "win.title":"Gridwork automation console","dev1":"Device 1","dev2":"Device 2","dev3":"Device 3","dev4":"Device 4",
       "st.run":"Running","st.recover":"Recovering","st.idle":"Idle","cnt12":"12 runs","cnt9":"9 runs","cnt4":"4 runs",
@@ -488,10 +488,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       "svc3.h":"LINE連携","svc3.p":"予約通知、公式アカウントの自動応答、LINEログイン。LINE Notify 終了後の Messaging API への移行もお手伝いします。",
       "svc4.h":"Python自動化","svc4.p":"データ収集・整理、レポート作成、定期実行、画像認識による自動操作。",
       "works.h2":"実績","works.p":"いずれも実際に長期運用中のシステムです。コードとデータは非公開ですが、操作動画をお見せできます。",
-      "w1.alt1":"点呼アプリのスマホ画面：クラス別の名簿、欠席者を色で表示（デモデータ）","w1.alt2":"点呼アプリのスマホ画面：自動生成された人数報告（デモデータ）",
-      "w1.h":"点呼集計 PWA","dt.need":"課題","dt.how":"方法","dt.result":"成果",
+      "w1.alt1":"出勤管理アプリのスマホ画面：部署別の名簿、休暇者を色で表示（デモデータ）","w1.alt2":"出勤管理アプリのスマホ画面：自動生成された出勤報告（デモデータ）",
+      "w1.h":"出勤集計 PWA","dt.need":"課題","dt.how":"方法","dt.result":"成果",
       "w1.need":"160人以上の出欠を1日に何度も集計する必要があり、名簿との照合と手計算に頼っていたため、時間がかかりミスも起きやすい状態でした。",
-      "w1.how":"スマホにインストールでき、オフラインでも使えるWebアプリ。各班の報告文を貼り付けると氏名と休暇区分を自動で読み取り、名簿に色分けして表示し、ワンタップで定型の報告文を作成します。",
+      "w1.how":"スマホにインストールでき、オフラインでも使えるWebアプリ。各部署の報告文を貼り付けると氏名と休暇区分を自動で読み取り、名簿に色分けして表示し、ワンタップで定型の報告文を作成します。",
       "w1.result":"毎日実際に使われ、改良を続けています。変更のたびに自動テストで解析結果を検証してから公開しています。",
       "chip.parse":"テキスト解析","chip.pwtest":"Playwright テスト","w1.note":"画面はデモデータです。実際の名簿は非公開です。",
       "w2.aria":"自動化コンソールのイメージ：複数端末の稼働状況とリアルタイムログ",
