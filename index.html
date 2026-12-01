@@ -204,6 +204,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .plist li{grid-template-columns:1fr;padding:20px}
   .plist .amt{grid-column:1;grid-row:auto;text-align:left;margin-top:6px}
 }
+/* motion（12-02，依 Emil Kowalski 原則：自訂 ease-out、按下 0.97、只動 transform/opacity；UI UX Pro Max：顏色過渡、尊重減少動態） */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+a{transition:color 160ms ease}
+.btn,.work .demo-link,.nav nav a,.lang button,.contact-box a{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms var(--ease-out)}
+.btn:active,.work .demo-link:active,.contact-box a:active,.lang button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .work,.card{transition:transform 260ms var(--ease-out),box-shadow 260ms var(--ease-out),border-color 160ms ease}
+  .work:hover,.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(15,27,45,.24);border-color:#C9D3DE}
+}
+/* 首屏進場：文字依序浮上，右側四張卡像發牌一樣落下，6 折那張最後斜放 */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes deal{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes deal-hot{from{opacity:0;transform:translateY(20px) scale(.96) rotate(-4deg)}}
+.hero .eyebrow,.hero h1,.hero p.lead,.hero .btns,.hero .tags{animation:rise 640ms var(--ease-out) both}
+.hero h1{animation-delay:60ms}.hero p.lead{animation-delay:120ms}.hero .btns{animation-delay:180ms}.hero .tags{animation-delay:240ms}
+.hero-mark li{animation:deal 560ms var(--ease-out) both}
+.hero-mark li:nth-child(1){animation-delay:220ms}.hero-mark li:nth-child(2){animation-delay:290ms}.hero-mark li:nth-child(3){animation-delay:360ms}
+.hero-mark li.hot{animation:deal-hot 720ms var(--ease-out) 460ms both}
+/* 捲動進場：只在有 JS、沒開減少動態時才藏 */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:0ms!important}
+}
 </style>
 </head>
 <body>
@@ -595,6 +620,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var guess = nav.indexOf("ja") === 0 ? "ja" : (nav.indexOf("zh") === 0 ? "zh" : (nav ? "en" : "zh"));
   var start = q || saved || guess;
   if (start !== "zh") apply(start);
+})();
+// 捲動進場（12-02）：同一排依序 70ms 錯開；進場完移除 class，讓 hover 動畫接手
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.sec-head,.grid4>.card,.works>.work,.minor>.card,.plist,.promo,.steps>li,.habits,.contact-box'));
+  els.forEach(function(el){
+    var i=[].indexOf.call(el.parentElement.children,el);
+    el.style.transitionDelay=Math.min(i,4)*70+'ms'; el.classList.add('rv');
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; var el=e.target; io.unobserve(el); el.classList.add('in');
+    setTimeout(function(){el.classList.remove('rv','in'); el.style.transitionDelay='';},1000);
+  });},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>
