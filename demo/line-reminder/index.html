@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINE 預約提醒＋自動回覆示範｜格物 Gridwork</title>
+<meta name="description" content="示範作品：LINE 自動提醒顧客，顧客點按鈕或隨口回覆都能處理；看不懂的才交給 AI，執行前先確認，還有次數與費用上限。">
+<meta property="og:title" content="LINE 預約提醒＋自動回覆示範｜格物 Gridwork">
+<meta property="og:description" content="顧客點按鈕或隨口回覆都能處理，看不懂的才交給 AI，執行前先確認。">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-paper font-sans text-[17px] leading-relaxed text-navy">
+
+<header class="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="mx-auto flex min-h-14 max-w-6xl items-center justify-between gap-3 px-5">
+    <a href="../../" class="flex items-center gap-2 font-black tracking-wide text-navy no-underline">
+      <img src="../../assets/logo.svg" alt="" width="28" height="28"> 格物 Gridwork
+    </a>
+    <a href="../../#works" class="rounded-full border border-line bg-white px-4 py-1.5 text-[15px] font-bold text-navy hover:border-teal-d">回作品集</a>
+  </div>
+</header>
+
+<main>
+<section class="mx-auto max-w-6xl px-5 pt-10 pb-6 md:pt-14">
+  <p class="mb-3 inline-block rounded-full bg-navy px-3 py-1 text-[14px] font-bold text-teal">示範作品｜可以直接操作，資料不會送出</p>
+  <h1 class="text-[32px] font-black leading-tight md:text-[46px]">顧客不照格式回也沒關係，<br>LINE 自動看懂再處理</h1>
+  <p class="mt-4 max-w-2xl text-[18px] text-slate-700">以虛構的「小日子美睫」為例。前一天自動提醒顧客，顧客點按鈕最快；隨口打字也能處理，真的看不懂才交給 AI，AI 判斷後一定先問顧客「是這個意思嗎？」才執行。旁邊的紀錄會即時顯示每一則是怎麼被處理的。</p>
+</section>
+
+<section class="mx-auto grid max-w-6xl gap-8 px-5 pb-14 lg:grid-cols-12">
+
+  <!-- 手機 -->
+  <div class="min-w-0 lg:col-span-5">
+    <div class="lg:sticky lg:top-20">
+      <div class="mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1 ring-1 ring-line" role="tablist" aria-label="切換要看誰的 LINE">
+        <button id="tabCust" role="tab" aria-selected="true" aria-controls="chatCust" class="rounded-xl px-3 py-2 text-[15px] font-bold">顧客看到的</button>
+        <button id="tabShop" role="tab" aria-selected="false" aria-controls="chatShop" class="rounded-xl px-3 py-2 text-[15px] font-bold">店長收到的 <span id="shopBadge" class="ml-1 hidden rounded-full bg-red-500 px-1.5 text-[12px] text-white">0</span></button>
+      </div>
+
+      <div id="phoneFrame" class="mx-auto max-w-[380px] rounded-[2.4rem] bg-navy p-2.5 shadow-xl">
+        <div class="overflow-hidden rounded-[1.9rem] bg-chat">
+          <div class="flex items-center gap-2 bg-navy-2 px-4 py-3 text-white">
+            <span aria-hidden="true" class="text-[18px]">‹</span>
+            <p id="chatTitle" class="flex-1 truncate text-[16px] font-bold">小日子美睫</p>
+          </div>
+          <div id="chatCust" role="tabpanel" aria-live="polite" aria-label="顧客的 LINE 聊天室" class="flex h-[380px] flex-col gap-3 overflow-y-auto p-3.5 md:h-[430px]"></div>
+          <div id="chatShop" role="tabpanel" aria-live="polite" aria-label="店長的 LINE" class="hidden h-[380px] flex-col gap-3 overflow-y-auto p-3.5 md:h-[430px]"></div>
+          <div id="qrBar" class="flex gap-2 overflow-x-auto px-3 pb-2.5" aria-label="快速回覆按鈕"></div>
+          <form id="inputBar" class="flex items-center gap-2 bg-white px-3 py-2.5">
+            <label for="msgInput" class="sr-only">輸入訊息</label>
+            <input id="msgInput" class="min-w-0 flex-1 rounded-full bg-paper px-4 py-2 text-[16px] text-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal/50" placeholder="像顧客一樣隨便打打看" maxlength="40" autocomplete="off">
+            <button class="rounded-full bg-bubble px-4 py-2 text-[15px] font-bold text-white hover:brightness-95">傳送</button>
+          </form>
+        </div>
+      </div>
+      <button id="resetBtn" type="button" class="mx-auto mt-3 block py-1 text-[14px] text-slate-500 underline underline-offset-4 hover:text-navy">重新開始</button>
+    </div>
+  </div>
+
+  <!-- 右側：試試看＋判斷紀錄 -->
+  <div class="min-w-0 lg:col-span-7">
+    <div class="rounded-3xl border border-line bg-white p-5 shadow-sm md:p-7">
+      <h2 class="text-[20px] font-black">試試這些說法</h2>
+      <p class="mt-1 text-[15px] text-slate-600">點一下就會像顧客一樣傳出去，也可以在手機裡自己打。</p>
+      <div id="tries" class="mt-3 flex flex-wrap gap-2"></div>
+    </div>
+
+    <div class="mt-5 rounded-3xl border border-line bg-white p-5 shadow-sm md:p-7">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-[20px] font-black">系統怎麼處理每一則</h2>
+        <p id="meter" class="font-num text-[14px] text-slate-600"></p>
+      </div>
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-slate-600">
+        <li><span class="tag bg-navy text-white">按鈕</span> 直接執行</li>
+        <li><span class="tag bg-teal/25 text-teal-d">對照表</span> 常見說法，不用 AI</li>
+        <li><span class="tag bg-violet-100 text-violet-700">AI</span> 看不懂才用，先確認</li>
+        <li><span class="tag bg-amber-100 text-amber-800">轉真人</span> 通知店長</li>
+        <li><span class="tag bg-slate-200 text-slate-600">擋下</span> 不花 AI 費用</li>
+      </ul>
+      <ol id="log" class="mt-4 space-y-2" aria-live="polite"></ol>
+      <button id="hourBtn" type="button" class="mt-4 rounded-xl border border-line px-3 py-1.5 text-[14px] text-slate-600 hover:border-teal-d">模擬：過了 1 小時（次數歸零）</button>
+    </div>
+    <p class="mt-3 text-[14px] text-slate-500">示範頁的「AI 判斷」是用預先寫好的規則模擬的，正式上線才會接上 AI（Claude）。</p>
+  </div>
+</section>
+
+<!-- 正式上線 -->
+<section class="border-y border-line bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <h2 class="text-[26px] font-black md:text-[32px]">一則訊息的處理順序</h2>
+    <ol class="mt-6 grid gap-3 md:grid-cols-4">
+      <li class="rounded-2xl border border-line bg-paper p-5">
+        <p class="font-num text-[14px] font-bold text-teal-d">1</p>
+        <p class="mt-1 text-[18px] font-black">按鈕優先</p>
+        <p class="mt-1 text-[15px] text-slate-600">每則提醒都附「會到／改時間／取消」，點一下就好，大部分顧客不用打字</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-paper p-5">
+        <p class="font-num text-[14px] font-bold text-teal-d">2</p>
+        <p class="mt-1 text-[18px] font-black">常見說法對照表</p>
+        <p class="mt-1 text-[15px] text-slate-600">「OK、好、👍」都算會到，「12/5、下週三、後天」都看得懂，全形半形都行</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-paper p-5">
+        <p class="font-num text-[14px] font-bold text-teal-d">3</p>
+        <p class="mt-1 text-[18px] font-black">看不懂才交給 AI</p>
+        <p class="mt-1 text-[15px] text-slate-600">AI 只能從固定幾個動作裡選，選完先問顧客「是這個意思嗎？」，點「對」才執行</p>
+      </li>
+      <li class="rounded-2xl border border-line bg-paper p-5">
+        <p class="font-num text-[14px] font-bold text-teal-d">4</p>
+        <p class="mt-1 text-[18px] font-black">還是不懂就轉真人</p>
+        <p class="mt-1 text-[15px] text-slate-600">問價錢、停車這類問題直接轉給店長，10 分鐘內的同一位顧客合併成一則通知</p>
+      </li>
+    </ol>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl bg-navy p-6 text-white">
+        <p class="text-[19px] font-black text-teal">有人一直亂傳怎麼辦？</p>
+        <ul class="mt-2 space-y-1 text-[16px] text-slate-200">
+          <li>・貼圖、表情、太短、重複的訊息不送 AI</li>
+          <li>・每位顧客每小時最多 5 次、每天 20 次 AI 判斷</li>
+          <li>・連續 2 次看不懂，30 分鐘內只給按鈕</li>
+          <li>・AI 每月花費設上限，到了自動改回只用按鈕和對照表</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-paper p-6">
+        <p class="text-[19px] font-black">費用怎麼算</p>
+        <ul class="mt-2 space-y-1 text-[16px] text-slate-700">
+          <li>・AI 判斷一則不到新台幣 0.01 元，小店一個月通常不到 10 元</li>
+          <li>・回覆顧客不扣 LINE 訊息額度；主動提醒才算額度</li>
+          <li>・LINE 官方帳號、AI 帳號都在店家名下，費用直接由店家帳戶支付</li>
+          <li>・不需要 AI 也可以只做按鈕＋對照表版本</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-line bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-8">
+      <div>
+        <p class="text-[22px] font-black">想讓你的 LINE 也自動提醒、自動回覆？</p>
+        <p class="mt-1 text-slate-700">美容、美甲、補習班、診所、維修都適用。電話或 LINE 聊需求，不用見面。</p>
+      </div>
+      <a href="../../#contact" class="shrink-0 rounded-2xl bg-teal px-6 py-3 text-[17px] font-black text-navy hover:bg-teal-d hover:text-white">詢問報價</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="py-6 text-center text-[14px] text-slate-500">
+  © 格物 Gridwork｜「小日子美睫」為示範用虛構店家
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const addDays = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
+  const md = (d) => `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
+  const LIMIT_HOUR = 5, LIMIT_FAIL = 2, AI_COST = 0.005; // 每則約 NT$0.005
+
+  const TRIES = ['OK 會到', '👍', '我明天臨時要加班', '可以改到下週三嗎', '路上塞車會晚點到', '你們有停車位嗎', '取消好了', 'ㄏㄏ'];
+
+  let S;
+  function init() {
+    S = { cust: [], shop: [], log: [], qr: [], ai: 0, aiTotal: 0, fail: 0, locked: false, last: '', unread: 0,
+      appt: { date: addDays(1), time: '14:00', status: '待確認' } };
+    pushShop(`林小姐您好～提醒您<br><b>明天 ${md(S.appt.date)} ${S.appt.time}</b><br>補睫（約 60 分鐘）💕<br>請問會準時到嗎？`, MAIN());
+    logAdd('系統', '前一天 19:00 自動發送提醒（附快速回覆按鈕）');
+    render(true);
+  }
+
+  // ---------- 訊息 ----------
+  const now = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  function pushShop(html, qr = []) { S.cust.push({ html, t: now(), fresh: true }); S.qr = qr; }
+  function pushMe(text) { S.cust.push({ me: true, html: esc(text), t: now(), fresh: true }); S.qr = []; }
+  // key 相同且是最後一則 → 合併（代表 10 分鐘內同一位顧客）
+  function notifyOwner(html, key) {
+    const last = S.shop[S.shop.length - 1];
+    if (key && last && last.key === key) last.items.push(html);
+    else { S.shop.push({ key, items: [html], t: now() }); S.unread++; }
+    const m = S.shop[S.shop.length - 1];
+    m.fresh = true; m.t = now();
+    m.html = key ? `<b>【顧客需要回覆】林小姐</b>${m.items.map((h) => `<br>・${h}`).join('')}${m.items.length > 1 ? `<br><span class="text-[13px] text-slate-500">10 分鐘內 ${m.items.length} 則，已合併成一則通知</span>` : ''}` : html;
+  }
+
+  // ---------- 判斷紀錄 ----------
+  const TAG = { '按鈕': 'bg-navy text-white', '對照表': 'bg-teal/25 text-teal-d', 'AI': 'bg-violet-100 text-violet-700',
+    '轉真人': 'bg-amber-100 text-amber-800', '擋下': 'bg-slate-200 text-slate-600', '系統': 'bg-slate-100 text-slate-500' };
+  function logAdd(kind, text, said) { S.log.unshift({ kind, text, said }); }
+
+  // ---------- 按鈕 ----------
+  const MAIN = () => [
+    { label: '✅ 會到', go: () => act('confirm', '按鈕') },
+    { label: '📅 改時間', go: () => act('reschedule', '按鈕') },
+    { label: '❌ 取消', go: () => act('cancel', '按鈕') },
+    { label: '🙋 找真人', go: () => handoff('顧客點了「找真人」', '按鈕') },
+  ];
+  function tap(btn) { pushMe(btn.label.replace(/^\S+\s/, '')); btn.go(); render(); }
+
+  // ---------- 文字正規化與對照表 ----------
+  const norm = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim();
+  // 貼圖／純表情／單一字（好、嗯、對除外）／注音 → 不送 AI
+  const isNoise = (t) => (!/[\p{L}\p{N}]/u.test(t) && !/[👍👌]/u.test(t)) || (/^[\p{L}\p{N}]$/u.test(t) && !/[好嗯對]/.test(t)) || /^[ㄅ-ㄩ˙ˊˇˋ\s]+$/.test(t);
+
+  function parseDate(t) {
+    let m;
+    if ((m = t.match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/))) { const d = addDays(0); d.setMonth(+m[1] - 1, +m[2]); if (d < addDays(1)) d.setFullYear(d.getFullYear() + 1); return d; }
+    if (/大後天/.test(t)) return addDays(3);
+    if (/後天/.test(t)) return addDays(2);
+    if ((m = t.match(/(下)?(?:週|禮拜|星期)([一二三四五六日天])/))) {
+      const want = '日一二三四五六'.indexOf(m[2] === '天' ? '日' : m[2]); const today = addDays(0).getDay();
+      let diff = (want - today + 7) % 7 || 7; if (m[1] && diff < 7 - today + 1) diff += 7; return addDays(diff);
+    }
+    if ((m = t.match(/(\d{1,2})\s*[號日]/))) { const d = addDays(0); d.setDate(+m[1]); if (d < addDays(1)) d.setMonth(d.getMonth() + 1); return d; }
+    return null;
+  }
+
+  function rules(t) {
+    if (/真人|店長|老闆/.test(t)) return { intent: 'human' };
+    if (/取消|不去了|不要了|不做了/.test(t)) return { intent: 'cancel' };
+    if (/改時間|改期|改到|換時間|換到|延期|改天|另約|約別天/.test(t)) return { intent: 'reschedule', date: parseDate(t) };
+    if (/晚\s*\d+\s*分|會晚到|晚點到/.test(t) && !/塞車|路上/.test(t)) return { intent: 'late' };
+    if (/不會|不能|沒辦法|無法/.test(t)) return null;
+    if (/^(ok|okay|好|好的|好喔|好哦|嗯|對|會到|會去|會準時|沒問題|確認|收到|可以|👍|👌|讚)/i.test(t) || /會到|會去|會準時/.test(t)) return { intent: 'confirm' };
+    return null;
+  }
+
+  // 示範用「AI」：正式版改呼叫 Claude，只能回傳固定幾種動作
+  function fakeAI(t) {
+    if (/有事|加班|來不及|趕不上|走不開|不舒服|生病|感冒|臨時|卡到|撞到|行程/.test(t)) return { intent: 'reschedule', why: '提到臨時有狀況，推測想改時間' };
+    if (/塞車|遲到|晚一點|路上|晚點/.test(t)) return { intent: 'late', why: '提到會晚到' };
+    if (/算了|先不要|退掉|不想/.test(t)) return { intent: 'cancel', why: '語氣是不想做了，推測要取消' };
+    if (/準時|等等見|明天見|到時見|一定到/.test(t)) return { intent: 'confirm', why: '表示會到' };
+    if (/多少|價格|價錢|停車|地址|怎麼去|請問|有沒有|可以.*嗎|\?|？/.test(t)) return { intent: 'human', why: '是一般問題，不屬於預約操作' };
+    return { intent: 'unknown' };
+  }
+
+  const NAME = { confirm: '確認會到', reschedule: '改時間', cancel: '取消預約', late: '會晚到', human: '問店長問題' };
+
+  function receive(raw) {
+    const t = norm(raw); if (!t) return;
+    pushMe(raw);
+    if (isNoise(t)) { logAdd('擋下', '貼圖／表情／太短，不送 AI，回按鈕選單', raw); pushShop('收到～要處理預約請點下面的選項 👇', MAIN()); return render(); }
+    if (t === S.last) { logAdd('擋下', '和上一則一樣，不重複處理', raw); pushShop('收到囉，請點下面的選項 👇', MAIN()); return render(); }
+    S.last = t;
+    const r = rules(t);
+    if (r) { logAdd('對照表', `認得：${NAME[r.intent]}${r.date ? `（${md(r.date)}）` : ''}`, raw); act(r.intent, '對照表', r.date); return render(); }
+    if (S.locked) { logAdd('擋下', `連續 ${LIMIT_FAIL} 次看不懂，30 分鐘內只給按鈕`, raw); pushShop('不好意思沒看懂 🙏 請直接點下面的選項，或點「找真人」', MAIN()); return render(); }
+    if (S.ai >= LIMIT_HOUR) { logAdd('擋下', `這小時 AI 已用 ${LIMIT_HOUR} 次（上限），改給按鈕`, raw); pushShop('請直接點下面的選項，或點「找真人」🙏', MAIN()); return render(); }
+    S.ai++; S.aiTotal++;
+    const a = fakeAI(t);
+    if (a.intent === 'unknown') {
+      S.fail++;
+      if (S.fail >= LIMIT_FAIL) S.locked = true;
+      logAdd('AI', `判斷不出來（連續第 ${S.fail} 次）→ 轉給店長${S.locked ? '；接下來 30 分鐘只給按鈕' : ''}`, raw);
+      handoff(`「${esc(raw)}」（系統看不懂）`, null);
+      return render();
+    }
+    S.fail = 0;
+    if (a.intent === 'human') { logAdd('AI', `${a.why} → 轉給店長`, raw); handoff(`「${esc(raw)}」`, null); return render(); }
+    logAdd('AI', `${a.why}：「${NAME[a.intent]}」→ 先問顧客確認`, raw);
+    pushShop(`想確認一下，您是要<b>「${NAME[a.intent]}」</b>嗎？`, [
+      { label: '對', go: () => { logAdd('按鈕', `顧客確認是「${NAME[a.intent]}」`); act(a.intent, null); } },
+      { label: '不是', go: () => { logAdd('按鈕', '顧客說不是 → 回主選單'); pushShop('好的～請點下面的選項，或直接點「找真人」', MAIN()); } },
+    ]);
+    render();
+  }
+
+  // ---------- 動作 ----------
+  function slotsFor(date) {
+    const days = date ? [date] : [addDays(2), addDays(3)];
+    const out = [];
+    days.forEach((d) => (date ? ['11:00', '15:00', '17:00'] : ['11:00', '16:00']).forEach((h) => out.push({ d, h })));
+    return out.slice(0, 4);
+  }
+  function act(intent, via, date) {
+    const a = S.appt;
+    if (via === '按鈕') logAdd('按鈕', `顧客點了「${NAME[intent] || intent}」`);
+    if (a.status === '已取消' && intent !== 'human') { pushShop('這筆預約已經取消囉，要重新預約可以點「找真人」😊', [MAIN()[3]]); return; }
+    if (intent === 'confirm') {
+      a.status = '已確認'; pushShop(`好的，<b>${md(a.date)} ${a.time}</b> 見 💕`);
+    } else if (intent === 'reschedule') {
+      const list = slotsFor(date);
+      pushShop(`${date ? `${md(date)} 還有這些時段` : '最近還有這些時段'}，點一個就幫您改：`,
+        list.map((s) => ({ label: `${s.d.getMonth() + 1}/${s.d.getDate()} ${s.h}`, go: () => {
+          const old = `${md(a.date)} ${a.time}`; a.date = s.d; a.time = s.h; a.status = '已改期';
+          logAdd('按鈕', `顧客選了 ${md(s.d)} ${s.h}，已改期並通知店長`);
+          pushShop(`已幫您改到 <b>${md(s.d)} ${s.h}</b> ✨ 前一天會再提醒您`);
+          notifyOwner(`<b>【改期】林小姐・補睫</b><br>${old} → <b>${md(s.d)} ${s.h}</b>`);
+        } })).concat([{ label: '都不行', go: () => handoff('想改時間，但提供的時段都不行', '按鈕') }]));
+    } else if (intent === 'cancel') {
+      pushShop(`確定要取消 <b>${md(a.date)} ${a.time}</b> 的補睫嗎？`, [
+        { label: '確定取消', go: () => { a.status = '已取消'; logAdd('按鈕', '顧客確定取消，已通知店長'); pushShop('已幫您取消，下次見 🙏'); notifyOwner(`<b>【取消】林小姐・補睫</b><br>${md(a.date)} ${a.time}　這個時段空出來了`); } },
+        { label: '先不要', go: () => { logAdd('按鈕', '顧客決定不取消'); pushShop('好的，預約幫您保留 💕', MAIN()); } },
+      ]);
+    } else if (intent === 'late') {
+      pushShop('好的，已通知店長您會晚一點到，路上小心 🚗<br><span class="text-[13px] text-slate-500">超過 15 分鐘可能需要縮短服務時間，請見諒</span>');
+      notifyOwner(`<b>【會晚到】林小姐・補睫</b><br>${md(a.date)} ${a.time}`);
+    } else if (intent === 'human') {
+      handoff('顧客說要找店長', null);
+    }
+  }
+  function handoff(what, via) {
+    if (via) logAdd(via, '轉給店長');
+    logAdd('轉真人', '通知店長（同一位顧客 10 分鐘內合併成一則）');
+    pushShop('這個問題幫您轉給店長，稍後回覆您 🙏');
+    notifyOwner(what, 'ask');
+  }
+
+  // ---------- 畫面 ----------
+  function bubble(m, avatar, from) {
+    const w = document.createElement('div');
+    w.className = `${m.fresh ? 'msg-in' : ''} ${m.fresh && !m.me ? 'delay' : ''} flex ${m.me ? 'justify-end' : 'items-start gap-2'}`;
+    const time = `<span class="self-end text-[11px] text-white/90">${m.t}</span>`;
+    w.innerHTML = m.me
+      ? `${time}<div class="ml-1.5 max-w-[78%] rounded-2xl rounded-tr-sm bg-bubble px-3 py-2 text-[15px] text-white">${m.html}</div>`
+      : `<div class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[15px]" aria-hidden="true">${avatar}</div>
+        <div class="max-w-[78%]"><p class="mb-0.5 text-[12px] text-white">${from}</p>
+        <div class="rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-[15px] leading-snug text-navy shadow-sm">${m.html}</div></div>${time}`;
+    m.fresh = false;
+    return w;
+  }
+  let tab = 'cust';
+  function render() {
+    const c = $('chatCust'); c.innerHTML = '';
+    S.cust.forEach((m) => c.append(bubble(m, '🌸', '小日子美睫')));
+    c.scrollTop = c.scrollHeight;
+    const s = $('chatShop'); s.innerHTML = '';
+    if (!S.shop.length) s.innerHTML = '<p class="m-auto max-w-[15em] rounded-xl bg-navy/25 px-3 py-2 text-center text-[14px] text-white">顧客改期、取消或問問題時，店長會在這裡收到通知</p>';
+    S.shop.forEach((m) => s.append(bubble(m, '🔔', '預約小幫手')));
+    s.scrollTop = s.scrollHeight;
+
+    const q = $('qrBar'); q.innerHTML = '';
+    const show = tab === 'cust' && S.qr.length;
+    q.classList.toggle('pt-1', !!show);
+    if (show) S.qr.forEach((b) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'qr'; el.textContent = b.label; el.onclick = () => tap(b); q.append(el); });
+    $('inputBar').classList.toggle('hidden', tab !== 'cust');
+
+    const badge = $('shopBadge'); badge.textContent = S.unread; badge.classList.toggle('hidden', !S.unread || tab === 'shop');
+
+    $('log').innerHTML = S.log.map((l, i) => `<li class="flex items-start gap-2 rounded-xl ${i === 0 ? 'bg-teal/10' : 'bg-paper'} px-3 py-2 text-[15px]">
+      <span class="tag ${TAG[l.kind]}">${l.kind}</span>
+      <span>${l.said ? `<span class="text-slate-500">「${esc(l.said)}」</span> ` : ''}${l.text}</span></li>`).join('');
+    $('meter').textContent = `AI 本小時 ${S.ai}/${LIMIT_HOUR}・連續看不懂 ${S.fail}/${LIMIT_FAIL}・AI 費用約 NT$${(S.aiTotal * AI_COST).toFixed(3)}`;
+  }
+  function showTab(which) {
+    tab = which; const cust = which === 'cust';
+    $('tabCust').setAttribute('aria-selected', cust); $('tabShop').setAttribute('aria-selected', !cust);
+    for (const [b, on] of [[$('tabCust'), cust], [$('tabShop'), !cust]]) b.className = `rounded-xl px-3 py-2 text-[15px] font-bold ${on ? 'bg-navy text-white' : 'text-navy hover:bg-paper'}`;
+    $('chatCust').classList.toggle('hidden', !cust); $('chatCust').classList.toggle('flex', cust);
+    $('chatShop').classList.toggle('hidden', cust); $('chatShop').classList.toggle('flex', !cust);
+    $('chatTitle').textContent = cust ? '小日子美睫' : '預約小幫手（店長）';
+    if (!cust) S.unread = 0;
+    render();
+  }
+
+  $('tabCust').onclick = () => showTab('cust');
+  $('tabShop').onclick = () => showTab('shop');
+  $('inputBar').addEventListener('submit', (e) => { e.preventDefault(); const v = $('msgInput').value; $('msgInput').value = ''; if (tab !== 'cust') showTab('cust'); receive(v); });
+  $('hourBtn').onclick = () => { S.ai = 0; S.fail = 0; S.locked = false; logAdd('系統', '過了 1 小時：AI 次數與鎖定歸零'); render(); };
+  $('resetBtn').onclick = () => { init(); showTab('cust'); };
+  TRIES.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'try'; b.textContent = t;
+    b.onclick = () => { if (tab !== 'cust') showTab('cust'); receive(t); if (window.matchMedia('(max-width: 1023px)').matches) $('phoneFrame').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; $('tries').append(b); });
+
+  init(); showTab('cust');
+})();
+</script>
+</body>
+</html>

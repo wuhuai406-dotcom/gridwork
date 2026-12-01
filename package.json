@@ -2,7 +2,7 @@
   "name": "gridwork",
   "version": "1.0.0",
   "scripts": {
-    "build": "tailwindcss -i demo/line-booking/src.css -o demo/line-booking/style.css --minify"
+    "build": "tailwindcss -i demo/line-booking/src.css -o demo/line-booking/style.css --minify && tailwindcss -i demo/line-reminder/src.css -o demo/line-reminder/style.css --minify"
   },
   "repository": {
     "type": "git",
