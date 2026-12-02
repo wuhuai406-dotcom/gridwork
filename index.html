@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>格物 Gridwork｜遠端網站與自動化開發</title>
-<meta name="description" content="格物 Gridwork：全程遠端的網站製作、PHP 維護、LINE 官方帳號串接與 Python 自動化開發。">
+<meta name="description" content="格物 Gridwork：全程遠端的網站製作、PHP 維護、LINE 官方帳號串接（預約通知、自動回覆）與 Python 自動化、網頁資料抓取整理成 Excel。">
 <meta property="og:title" content="格物 Gridwork｜遠端網站與自動化開發">
 <meta property="og:description" content="網站製作、PHP 維護、LINE 串接、Python 自動化，全程遠端。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wuhuai406-dotcom.github.io/gridwork/">
+<meta property="og:image" content="https://wuhuai406-dotcom.github.io/gridwork/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wuhuai406-dotcom.github.io/gridwork/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"格物 Gridwork","alternateName":"Gridwork","url":"https://wuhuai406-dotcom.github.io/gridwork/","logo":"https://wuhuai406-dotcom.github.io/gridwork/assets/logo.svg","image":"https://wuhuai406-dotcom.github.io/gridwork/assets/og.jpg","description":"全程遠端的網站製作、PHP 網站維護、LINE 官方帳號串接（預約通知、自動回覆、LINE Notify 轉 Messaging API）與 Python 自動化、爬蟲資料整理。","areaServed":{"@type":"Country","name":"Taiwan"},"availableLanguage":["zh-Hant","en","ja"],"email":"wuhuai406@gmail.com","knowsAbout":["網站製作","PHP 維護","LINE Messaging API","LINE Notify 替代","Python 自動化","網頁爬蟲","Google Apps Script"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"品牌網站製作"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"網站維護與修改"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"LINE 預約通知與自動回覆串接"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Python 自動化與網頁資料抓取"}}]}
+</script>
 <link rel="alternate" hreflang="zh-Hant" href="https://wuhuai406-dotcom.github.io/gridwork/?lang=zh">
 <link rel="alternate" hreflang="en" href="https://wuhuai406-dotcom.github.io/gridwork/?lang=en">
 <link rel="alternate" hreflang="ja" href="https://wuhuai406-dotcom.github.io/gridwork/?lang=ja">
@@ -104,6 +112,9 @@ section{padding:88px 0}
 .shot.phones{background:var(--navy);display:flex;justify-content:center;align-items:flex-start;gap:20px;padding:28px 20px 0;overflow:hidden}
 .shot.phones picture{width:40%;max-width:220px;display:block}
 .shot.phones img{width:100%;height:auto;border-radius:18px 18px 0 0;border:5px solid #23344F;border-bottom:0}
+.shot.square{background:var(--navy);display:flex;align-items:center;justify-content:center;padding:24px}
+.shot.square picture{width:100%;max-width:440px}
+.shot.square img{width:100%;height:auto;border-radius:12px}
 .shot.console{background:#E6EBF1;display:flex;align-items:center;justify-content:center;padding:28px}
 .win{width:100%;max-width:560px;background:#0F1B2D;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(15,27,45,.28);font-size:13px;color:#DCE3EC}
 .win-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1A2A42;border-bottom:1px solid #2A3C57}
@@ -163,6 +174,11 @@ section{padding:88px 0}
 .contact-box a:hover{border-color:var(--teal);color:#fff}
 .contact-box small{display:block;color:#CBD5E1;font-size:14px;margin-bottom:4px}
 .contact-box b{font-size:20px;word-break:break-all}
+.fb-btn{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(15,27,45,.25);display:flex;align-items:center;gap:6px}
+.fb-btn:hover{background:var(--teal-d);color:#fff}
+.fb-btn:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+@media print{.fb-btn{display:none}}
+@media (max-width:640px){.fb-btn{font-size:13px;padding:7px 12px;right:10px;bottom:10px;opacity:.92}footer{padding-bottom:64px}}
 footer{background:var(--navy);color:#A7B4C4;font-size:14px;border-top:1px solid #23344F;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -312,7 +328,7 @@ a{transition:color 160ms ease}
 <div class="sec-head">
 <div class="en">Works</div>
 <h2 data-i="works.h2">作品</h2>
-<p data-i="works.p">前兩項是實際長期使用中的系統，程式碼與資料不公開，可提供操作錄影；LINE 預約通知是可以直接操作的示範。</p>
+<p data-i="works.p">前兩項是實際長期使用中的系統，程式碼與資料不公開，可提供操作錄影；LINE 兩項是可以直接操作的示範，爬蟲可下載示範 Excel 與程式碼。</p>
 </div>
 <div class="works">
 
@@ -383,6 +399,19 @@ a{transition:color 160ms ease}
 <dl><dt data-i="dt.need">需求</dt><dd data-i="w4.need">提醒顧客之後，顧客的回覆五花八門，「OK」「明天有事」「可以改週三嗎」都要人工一則一則回</dd><dt data-i="dt.how">做法</dt><dd data-i="w4.how">提醒附「會到／改時間／取消」按鈕；打字先比對常見說法，看不懂才交給 AI，AI 判斷後先問顧客確認才執行；其他問題轉給店長，同一位顧客合併成一則通知</dd><dt data-i="dt.result">結果</dt><dd data-i="w4.result">每位顧客的 AI 次數和每月 AI 費用都有上限，有人亂傳也不會多花錢；示範頁可以像顧客一樣隨便打，看系統怎麼處理每一則</dd></dl>
 <div class="chips"><span>LINE Messaging API</span><span>Claude API</span><span data-i="chip.rules">規則比對</span></div>
 <p class="note"><a class="demo-link" href="demo/line-reminder/" data-i="w4.link">開啟示範（可直接操作）</a></p>
+</div>
+</article>
+
+<article class="work wide">
+<div class="shot square">
+<picture><source srcset="assets/works/scraper_excel.webp" type="image/webp"><img src="assets/works/scraper_excel.jpg" data-i-alt="w5.alt1" alt="爬蟲示範：書店網站 50 個分類、1,000 本書自動抓下來，整理成可篩選的 Excel（練習網站資料）" width="720" height="720" loading="lazy" decoding="async"></picture>
+</div>
+<div class="body">
+<h3 data-i="w5.h">網頁資料自動抓取 → Excel</h3>
+<dl><dt data-i="dt.need">需求</dt><dd data-i="w5.need">每週要把網站上的商品、價格一筆一筆複製到 Excel，資料多、容易漏，格式也不一致</dd><dt data-i="dt.how">做法</dt><dd data-i="w5.how">接案前先試抓目標網站，確認資料抓得到、有沒有防護；程式自動翻頁抓取，價格轉數字、評分轉 1～5、去重複，輸出「明細＋分類統計」兩個工作表；每次請求間隔、遵守網站規範</dd><dt data-i="dt.result">結果</dt><dd data-i="w5.result">示範：50 個分類、1,000 本書 53 秒抓完；交付程式後客戶自己雙擊就能再抓一次，網站改版時會清楚報錯而不是輸出空檔</dd></dl>
+<div class="chips"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span><span data-i="chip.crawl">爬蟲</span></div>
+<p class="note"><a class="demo-link" href="demo/scraper/%E6%9B%B8%E7%B1%8D%E8%B3%87%E6%96%99_20261202.xlsx" download data-i="w5.link">下載示範 Excel</a>　<a class="demo-link" href="demo/scraper/scraper.py" data-i="w5.code">看程式碼</a></p>
+<p class="note" data-i="w5.note">示範資料來自專供爬蟲練習的公開網站 books.toscrape.com。</p>
 </div>
 </article>
 
@@ -470,6 +499,8 @@ a{transition:color 160ms ease}
 </section>
 </main>
 
+<a class="fb-btn" href="https://line.me/R/oaMessage/@005kxrdv/?%E3%80%90%E7%B6%B2%E7%AB%99%E6%84%8F%E8%A6%8B%E3%80%91%0A%E9%A0%81%E9%9D%A2%EF%BC%9A%E4%BD%9C%E5%93%81%E9%9B%86%E9%A6%96%E9%A0%81%0A%E6%83%B3%E8%AA%AA%E7%9A%84%EF%BC%9A" target="_blank" rel="noopener" data-i="fb.btn">意見回報</a>
+
 <footer>
 <div class="wrap"><span>© 2026 格物 Gridwork</span><span data-i="ft.tag">遠端網站與自動化開發</span></div>
 </footer>
@@ -489,7 +520,7 @@ a{transition:color 160ms ease}
       "svc2.h":"Maintenance & fixes","svc2.p":"Changes, new features and upgrades for existing PHP / Laravel sites, with a full backup before any edit.",
       "svc3.h":"LINE integration","svc3.p":"Booking notifications, auto-replies and LINE Login; migration from LINE Notify to the Messaging API.",
       "svc4.h":"Python automation","svc4.p":"Data collection and cleanup, report generation, scheduled jobs and image-recognition automation.",
-      "works.h2":"Work","works.p":"The first two systems are in real, long-term use; code and data stay private, and screen recordings are available on request. The LINE booking project is a live demo you can try.",
+      "works.h2":"Work","works.p":"The first two systems are in real, long-term use; code and data stay private, and screen recordings are available on request. The two LINE projects are live demos you can try, and the scraper comes with a sample Excel file and its code.",
       "w1.alt1":"Attendance app on a phone: staff list grouped by department, absences highlighted in color (demo data)","w1.alt2":"Attendance app on a phone: automatically generated attendance report (demo data)",
       "w1.h":"Attendance PWA","dt.need":"Need","dt.how":"Approach","dt.result":"Result",
       "w1.need":"Attendance for 160+ people had to be tallied several times a day by checking lists and counting by hand — slow and error-prone.",
@@ -506,7 +537,7 @@ a{transition:color 160ms ease}
       "w2.h":"Image-recognition automation","w2.need":"Large amounts of repetitive work in a mobile app had to run unattended for hours and recover from errors on its own.",
       "w2.how":"Captures emulator screens and uses template matching, color sampling and OCR to read the current state before acting; re-captures after every tap to confirm it worked; runs several devices at once from a GUI.",
       "w2.result":"Switching to window capture made screenshots about 25× faster than ADB; the portable build updates itself and uploads logs and screenshots in one click when something goes wrong.",
-      "w4.h":"LINE reminders with smart replies","w4.need":"After a reminder goes out, customers reply every which way: \"OK\", \"something came up tomorrow\", \"can I move to Wednesday?\" — each one answered by hand.","w4.how":"Reminders come with Confirm / Reschedule / Cancel buttons. Typed replies are matched against common phrasings first; only unclear ones go to AI, and the customer confirms before anything changes. Other questions are forwarded to the owner, grouped per customer.","w4.result":"AI use is capped per customer and per month, so spam never runs up a bill. In the demo you can type like a customer and watch how each message is handled.","w4.link":"Open the demo (in Traditional Chinese)","w4.alt1":"Customer types \"I have to work late tomorrow\"; LINE asks to confirm a reschedule and lists open slots (sample data)","w4.alt2":"Owner receives a reschedule notice and grouped customer questions (sample data)","chip.rules":"Rule matching","w3.h":"LINE booking notifications","w3.need":"Small shops take bookings by phone and chat, so messages get missed, time slots get double-booked, and customers forget to show up.","w3.how":"A web booking form checks availability; on submit the shop gets a LINE alert, the customer gets a confirmation and an automatic reminder the day before. Every booking is logged to Google Sheets.","w3.result":"Try the live demo: pick a service and time, submit, and see the messages the shop and the customer each receive.","w3.link":"Open the demo (in Traditional Chinese)","w3.alt1":"Shop LINE group receiving a new booking alert with date, service and customer details (sample data)","w3.alt2":"Customer LINE showing a booking confirmation and a day-before reminder (sample data)","chip.match":"Image matching","w2.note":"The interface shown is a mock-up; code is private, recordings available.",
+      "w5.h":"Web data scraping → Excel","w5.need":"Every week, products and prices were copied from websites into Excel by hand — lots of rows, easy to miss, inconsistent formats.","w5.how":"Before quoting, the target site is test-scraped to confirm the data is reachable and whether it is protected. The script pages through automatically, converts prices to numbers and ratings to 1–5, removes duplicates, and outputs two sheets: details and a category summary. Requests are spaced out and site rules respected.","w5.result":"Demo: 1,000 books across 50 categories collected in 53 seconds. After handover you can re-run it with a double-click; if the site changes, it reports a clear error instead of writing an empty file.","w5.link":"Download the sample Excel","w5.code":"View the code","w5.note":"Demo data comes from books.toscrape.com, a public site made for scraping practice.","w5.alt1":"Scraper demo: 1,000 books from 50 categories collected into a filterable Excel file (practice-site data)","fb.btn":"Feedback","w4.h":"LINE reminders with smart replies","w4.need":"After a reminder goes out, customers reply every which way: \"OK\", \"something came up tomorrow\", \"can I move to Wednesday?\" — each one answered by hand.","w4.how":"Reminders come with Confirm / Reschedule / Cancel buttons. Typed replies are matched against common phrasings first; only unclear ones go to AI, and the customer confirms before anything changes. Other questions are forwarded to the owner, grouped per customer.","w4.result":"AI use is capped per customer and per month, so spam never runs up a bill. In the demo you can type like a customer and watch how each message is handled.","w4.link":"Open the demo (in Traditional Chinese)","w4.alt1":"Customer types \"I have to work late tomorrow\"; LINE asks to confirm a reschedule and lists open slots (sample data)","w4.alt2":"Owner receives a reschedule notice and grouped customer questions (sample data)","chip.rules":"Rule matching","w3.h":"LINE booking notifications","w3.need":"Small shops take bookings by phone and chat, so messages get missed, time slots get double-booked, and customers forget to show up.","w3.how":"A web booking form checks availability; on submit the shop gets a LINE alert, the customer gets a confirmation and an automatic reminder the day before. Every booking is logged to Google Sheets.","w3.result":"Try the live demo: pick a service and time, submit, and see the messages the shop and the customer each receive.","w3.link":"Open the demo (in Traditional Chinese)","w3.alt1":"Shop LINE group receiving a new booking alert with date, service and customer details (sample data)","w3.alt2":"Customer LINE showing a booking confirmation and a day-before reminder (sample data)","chip.match":"Image matching","w2.note":"The interface shown is a mock-up; code is private, recordings available.",
       "m1.h":"Large-scale web data cleanup","m1.p":"Collected 2,285 web pages, cleaned and merged them into a well-organized, searchable knowledge base with an errata list and index.","chip.crawl":"Web scraping",
       "m2.h":"Data collection & backtest reports","m2.p":"Collects public data, filters it and produces statistical reports; can run on a daily schedule.",
       "pr.h2":"Pricing","pr.p":"Every quote is written after we understand your needs. These are typical ranges (TWD). Anything outside the agreed scope is quoted separately — never added afterwards.",
@@ -539,7 +570,7 @@ a{transition:color 160ms ease}
       "svc2.h":"サイト保守・不具合修正","svc2.p":"既存の PHP／Laravel サイトの修正、機能追加、バージョンアップ。作業前に必ず完全バックアップを取ります。",
       "svc3.h":"LINE連携","svc3.p":"予約通知、公式アカウントの自動応答、LINEログイン。LINE Notify 終了後の Messaging API への移行もお手伝いします。",
       "svc4.h":"Python自動化","svc4.p":"データ収集・整理、レポート作成、定期実行、画像認識による自動操作。",
-      "works.h2":"実績","works.p":"上の2件は実際に長期運用中のシステムで、コードとデータは非公開ですが、操作動画をお見せできます。LINE予約通知は実際に操作できるデモです。",
+      "works.h2":"実績","works.p":"上の2件は実際に長期運用中のシステムで、コードとデータは非公開ですが、操作動画をお見せできます。LINEの2件は実際に操作できるデモで、収集ツールはサンプルExcelとコードをご覧いただけます。",
       "w1.alt1":"出勤管理アプリのスマホ画面：部署別の名簿、休暇者を色で表示（デモデータ）","w1.alt2":"出勤管理アプリのスマホ画面：自動生成された出勤報告（デモデータ）",
       "w1.h":"出勤集計 PWA","dt.need":"課題","dt.how":"方法","dt.result":"成果",
       "w1.need":"160人以上の出欠を1日に何度も集計する必要があり、名簿との照合と手計算に頼っていたため、時間がかかりミスも起きやすい状態でした。",
@@ -556,7 +587,7 @@ a{transition:color 160ms ease}
       "w2.h":"画像認識による自動化システム","w2.need":"スマホアプリ上の大量の繰り返し操作を、長時間無人で実行し、エラーが起きても自力で復旧できるようにする必要がありました。",
       "w2.how":"エミュレーターの画面を取得し、画像照合・色判定・文字認識（OCR）で現在の状態を判断してから操作します。タップのたびに再キャプチャして成功を確認し、複数台を同時にGUIで管理します。",
       "w2.result":"ウィンドウキャプチャへの切り替えでスクリーンショットが ADB の約25倍の速さに。ポータブル版は自動更新に対応し、異常時はログと画面をワンクリックで送信できます。",
-      "w4.h":"LINEリマインド＋自動返信","w4.need":"リマインドを送ると、お客様の返信は「OK」「明日用事が」「水曜に変更できますか」などバラバラで、一件ずつ手で返していました。","w4.how":"リマインドに「行きます／日時変更／キャンセル」ボタンを付け、文字の返信はまずよくある言い回しと照合。分からないものだけAIが判断し、実行前に必ずお客様に確認します。その他の質問は店長へ転送し、同じお客様の分はまとめて通知します。","w4.result":"お客様ごとのAI利用回数と月額費用に上限があり、いたずら送信でも費用は増えません。デモではお客様のように自由に入力し、各メッセージの処理を確認できます。","w4.link":"デモを開く（繁体字中国語）","w4.alt1":"お客様の「明日急に残業」に対し、日時変更か確認して空き時間を表示（サンプルデータ）","w4.alt2":"店長に届く日時変更の通知と、まとめられたお客様の質問（サンプルデータ）","chip.rules":"ルール照合","w3.h":"LINE予約通知","w3.need":"電話やメッセージで予約を受けているお店では、見落としや同じ時間帯の二重予約が起きやすく、お客様の来店忘れもあります。","w3.how":"Web予約フォームで空き時間を自動チェックし、送信するとお店のLINEにすぐ通知、お客様には確認メッセージと前日の自動リマインドが届きます。予約はすべてGoogleスプレッドシートに記録されます。","w3.result":"デモはそのまま操作できます。サービスと時間を選んで送信すると、お店とお客様それぞれに届くメッセージを確認できます。","w3.link":"デモを開く（繁体字中国語）","w3.alt1":"お店のLINEグループに届いた新規予約の通知：日時・サービス・お客様情報（サンプルデータ）","w3.alt2":"お客様のLINEに届いた予約確認と前日リマインド（サンプルデータ）","chip.match":"画像照合","w2.note":"画面はイメージです。コードは非公開、操作動画をお見せできます。",
+      "w5.h":"Webデータ自動収集 → Excel","w5.need":"毎週、サイト上の商品や価格を一件ずつExcelにコピーしていて、件数が多く漏れやすく、形式もバラバラでした。","w5.how":"受注前に対象サイトを試しに収集し、データが取れるか・保護がないかを確認。プログラムが自動でページをめくり、価格を数値に、評価を1〜5に変換、重複を除き、「明細＋カテゴリ集計」の2シートで出力します。リクエスト間隔を空け、サイトのルールを守ります。","w5.result":"デモ：50カテゴリ・1,000冊を53秒で収集。納品後はダブルクリックで再実行でき、サイトが変わった時は空ファイルではなく分かりやすいエラーを出します。","w5.link":"サンプルExcelをダウンロード","w5.code":"コードを見る","w5.note":"デモデータはスクレイピング練習用の公開サイト books.toscrape.com のものです。","w5.alt1":"収集デモ：50カテゴリ・1,000冊をフィルタ可能なExcelに整理（練習サイトのデータ）","fb.btn":"ご意見","w4.h":"LINEリマインド＋自動返信","w4.need":"リマインドを送ると、お客様の返信は「OK」「明日用事が」「水曜に変更できますか」などバラバラで、一件ずつ手で返していました。","w4.how":"リマインドに「行きます／日時変更／キャンセル」ボタンを付け、文字の返信はまずよくある言い回しと照合。分からないものだけAIが判断し、実行前に必ずお客様に確認します。その他の質問は店長へ転送し、同じお客様の分はまとめて通知します。","w4.result":"お客様ごとのAI利用回数と月額費用に上限があり、いたずら送信でも費用は増えません。デモではお客様のように自由に入力し、各メッセージの処理を確認できます。","w4.link":"デモを開く（繁体字中国語）","w4.alt1":"お客様の「明日急に残業」に対し、日時変更か確認して空き時間を表示（サンプルデータ）","w4.alt2":"店長に届く日時変更の通知と、まとめられたお客様の質問（サンプルデータ）","chip.rules":"ルール照合","w3.h":"LINE予約通知","w3.need":"電話やメッセージで予約を受けているお店では、見落としや同じ時間帯の二重予約が起きやすく、お客様の来店忘れもあります。","w3.how":"Web予約フォームで空き時間を自動チェックし、送信するとお店のLINEにすぐ通知、お客様には確認メッセージと前日の自動リマインドが届きます。予約はすべてGoogleスプレッドシートに記録されます。","w3.result":"デモはそのまま操作できます。サービスと時間を選んで送信すると、お店とお客様それぞれに届くメッセージを確認できます。","w3.link":"デモを開く（繁体字中国語）","w3.alt1":"お店のLINEグループに届いた新規予約の通知：日時・サービス・お客様情報（サンプルデータ）","w3.alt2":"お客様のLINEに届いた予約確認と前日リマインド（サンプルデータ）","chip.match":"画像照合","w2.note":"画面はイメージです。コードは非公開、操作動画をお見せできます。",
       "m1.h":"大量のWebデータ整理","m1.p":"2,285ページ分のWebデータを自動取得し、整理・統合して検索しやすいナレッジベースにまとめ、正誤表と索引も作成しました。","chip.crawl":"スクレイピング",
       "m2.h":"データ取得とバックテストレポート","m2.p":"公開データを自動取得して絞り込み、統計レポートを作成。毎日の定期実行にも対応します。",
       "pr.h2":"料金の目安","pr.p":"ご要望を伺ってから書面でお見積りします。以下はよくあるご依頼の価格帯（台湾ドル）です。範囲外の作業は別途お見積りし、後から追加請求することはありません。",

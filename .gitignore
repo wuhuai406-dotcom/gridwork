@@ -1,1 +1,4 @@
 node_modules/
+demo/scraper/make_shots.py
+demo/scraper/shots.html
+demo/scraper/run_log.txt
